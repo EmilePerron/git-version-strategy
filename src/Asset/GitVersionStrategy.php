@@ -15,7 +15,7 @@ class GitVersionStrategy implements VersionStrategyInterface
         $this->commitHash = $this->getCommitHash();
     }
 
-    public function getVersion(string $path = null): string
+    public function getVersion(?string $path = null): string
     {
         return $this->commitHash;
     }
@@ -33,6 +33,6 @@ class GitVersionStrategy implements VersionStrategyInterface
 
     protected function getCommitHash(): string
     {
-        return trim(`git rev-parse --short HEAD`);
+        return trim(shell_exec('git rev-parse --short HEAD'));
     }
 }
